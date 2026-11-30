@@ -303,6 +303,11 @@ def place_order(
 
 	notify_online_order(company, order.name, channel)
 
+	# Tell the customer on WhatsApp that the order is in, when the business has that on (api/whatsapp_api.py)
+	from murzak_pos.api.whatsapp_api import queue_order_update
+
+	queue_order_update(order.name, "New")
+
 	return {
 		"created": True,
 		"order": order.name,
@@ -454,6 +459,9 @@ def set_online_order_status(order: str, status: str, company: str | None = None)
 		cancel_order_document(order)
 	frappe.db.set_value("Sales Order", order, "custom_online_fulfilment", status)
 	frappe.db.commit()
+	from murzak_pos.api.whatsapp_api import queue_order_update
+
+	queue_order_update(order, status)
 	return {
 		"success": True,
 		"message": _("Order is now {0}.").format(status),

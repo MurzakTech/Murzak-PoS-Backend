@@ -32,6 +32,7 @@ OWNER_ROLES = ("System Manager", "Sales Manager", "Sales User", "Accounts Manage
 # Each entry reads "kind of record, then the value checked". "variable" means the kind of record is decided
 # while the call runs (an invoice or a POS invoice).
 EXPECTED_GUARDS = {
+	"whatsapp_api": {"send_receipt": ("variable name",), "send_reminder": ("Customer customer",)},
 	"print_api": {"get_print": ("variable name",)},
 	"profit_api": {"get_profit_summary": ("Warehouse warehouse",)},
 	"sales_list_api": {
@@ -344,6 +345,7 @@ EXPECTED_GUARDS = {
 CALL_NEEDS = {
 	("purchase", "create_purchase_invoice"): {"reference_type": "Purchase Order"},
 	("print_api", "get_print"): {"doctype": "Sales Invoice"},
+	("whatsapp_api", "send_receipt"): {"doctype": "Sales Invoice"},
 	# a write-off is refused without a valid reason before the store is looked at, so give it one
 	("stock_levels_api", "stock_out"): {"reason": "lost"},
 }
