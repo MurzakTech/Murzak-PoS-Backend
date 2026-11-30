@@ -179,8 +179,12 @@ doc_events = {
 		"validate": "murzak_pos.api.cashier_limits.enforce_on_sale",
 		"before_submit": "murzak_pos.overrides.pos_invoice.before_submit",
 		"on_update_after_submit": "murzak_pos.overrides.mpesa_integration.on_pos_invoice_update",
-		# Stock moved: tell the business's online shop (api/ecommerce_api.py)
-		"on_submit": "murzak_pos.api.ecommerce_api.queue_stock_push",
+		# Stock moved: tell the business's online shop (api/ecommerce_api.py), and send the customer's WhatsApp receipt
+		# when the business has them on (api/whatsapp_api.py)
+		"on_submit": [
+			"murzak_pos.api.ecommerce_api.queue_stock_push",
+			"murzak_pos.api.whatsapp_api.queue_receipt",
+		],
 		"on_cancel": "murzak_pos.api.ecommerce_api.queue_stock_push",
 	},
 	"Sales Invoice": {
@@ -191,7 +195,10 @@ doc_events = {
 			"murzak_pos.api.approvals_api.enforce_on_submit",
 		],
 		"on_update_after_submit": "murzak_pos.overrides.mpesa_integration.on_sales_invoice_update",
-		"on_submit": "murzak_pos.api.ecommerce_api.queue_stock_push",
+		"on_submit": [
+			"murzak_pos.api.ecommerce_api.queue_stock_push",
+			"murzak_pos.api.whatsapp_api.queue_receipt",
+		],
 		"on_cancel": "murzak_pos.api.ecommerce_api.queue_stock_push",
 	},
 	# An online order reserves stock, so the other shops see less of it
@@ -242,12 +249,16 @@ scheduler_events = {
 		"murzak_pos.api.alerts.run_hourly_alerts",
 		# Stock that moved without a sale (deliveries, counts) reaches each business's online shop
 		"murzak_pos.api.ecommerce_api.run_hourly_stock_sync",
+		# Reminders to customers whose credit sale is overdue, for every business that has them on (api/whatsapp_api.py)
+		"murzak_pos.api.whatsapp_api.run_hourly",
 	],
 	"daily": [
 		# Removes held bills (open tabs) that were abandoned more than 30 days ago
 		"murzak_pos.api.held_sales_api.purge_old_held_sales",
 		# Removes kitchen and bar tickets from more than 90 days ago
 		"murzak_pos.api.kitchen_api.purge_old_tickets",
+		# Removes WhatsApp messages from more than a year ago
+		"murzak_pos.api.whatsapp_api.purge_old_messages",
 	],
 }
 

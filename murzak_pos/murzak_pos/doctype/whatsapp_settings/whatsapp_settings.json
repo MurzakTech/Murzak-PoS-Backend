@@ -1,0 +1,285 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:company",
+ "creation": "2026-11-30 10:00:00.000000",
+ "doctype": "DocType",
+ "document_type": "Setup",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "enabled",
+  "connection_section",
+  "phone_number_id",
+  "business_account_id",
+  "api_version",
+  "column_break_conn",
+  "access_token",
+  "app_secret",
+  "webhook_section",
+  "verify_token",
+  "column_break_hook",
+  "callback_token",
+  "messages_section",
+  "send_receipts",
+  "send_reminders",
+  "send_order_updates",
+  "auto_reply",
+  "reminders_section",
+  "reminder_first_after_days",
+  "reminder_repeat_days",
+  "reminder_max",
+  "column_break_remind",
+  "reminder_min_amount",
+  "send_hour",
+  "payment_instructions",
+  "templates_section",
+  "template_language",
+  "template_receipt",
+  "column_break_tpl",
+  "template_reminder",
+  "template_order_update",
+  "test_section",
+  "last_tested_on",
+  "column_break_test",
+  "last_test_result"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "WhatsApp on",
+   "description": "Switch off to stop every message from this business."
+  },
+  {
+   "fieldname": "connection_section",
+   "fieldtype": "Section Break",
+   "label": "Connection (from the Meta developer dashboard)"
+  },
+  {
+   "fieldname": "phone_number_id",
+   "fieldtype": "Data",
+   "label": "Phone number ID"
+  },
+  {
+   "fieldname": "business_account_id",
+   "fieldtype": "Data",
+   "label": "WhatsApp Business Account ID"
+  },
+  {
+   "fieldname": "api_version",
+   "fieldtype": "Data",
+   "label": "Graph API version",
+   "default": "v21.0"
+  },
+  {
+   "fieldname": "column_break_conn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "access_token",
+   "fieldtype": "Password",
+   "label": "Access token",
+   "description": "A permanent token. Never shown again once saved."
+  },
+  {
+   "fieldname": "app_secret",
+   "fieldtype": "Password",
+   "label": "App secret",
+   "description": "Used to check that messages really came from WhatsApp."
+  },
+  {
+   "fieldname": "webhook_section",
+   "fieldtype": "Section Break",
+   "label": "Webhook (given to Meta)"
+  },
+  {
+   "fieldname": "verify_token",
+   "fieldtype": "Data",
+   "label": "Verify token",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_hook",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "callback_token",
+   "fieldtype": "Data",
+   "label": "Webhook key",
+   "read_only": 1,
+   "description": "Part of the webhook address. It names this business."
+  },
+  {
+   "fieldname": "messages_section",
+   "fieldtype": "Section Break",
+   "label": "What is sent"
+  },
+  {
+   "fieldname": "send_receipts",
+   "fieldtype": "Check",
+   "label": "Send a receipt after a credit or named-customer sale"
+  },
+  {
+   "fieldname": "send_reminders",
+   "fieldtype": "Check",
+   "label": "Remind customers of overdue balances"
+  },
+  {
+   "fieldname": "send_order_updates",
+   "fieldtype": "Check",
+   "label": "Tell online-store customers when their order moves"
+  },
+  {
+   "fieldname": "auto_reply",
+   "fieldtype": "Check",
+   "label": "Answer BALANCE, STOP, START and HELP automatically",
+   "default": "1"
+  },
+  {
+   "fieldname": "reminders_section",
+   "fieldtype": "Section Break",
+   "label": "Reminder schedule"
+  },
+  {
+   "fieldname": "reminder_first_after_days",
+   "fieldtype": "Int",
+   "label": "First reminder after (days overdue)",
+   "default": "1"
+  },
+  {
+   "fieldname": "reminder_repeat_days",
+   "fieldtype": "Int",
+   "label": "Then every (days)",
+   "default": "7"
+  },
+  {
+   "fieldname": "reminder_max",
+   "fieldtype": "Int",
+   "label": "At most (reminders per overdue stretch)",
+   "default": "3"
+  },
+  {
+   "fieldname": "column_break_remind",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reminder_min_amount",
+   "fieldtype": "Currency",
+   "label": "Do not remind below (amount)",
+   "default": "0"
+  },
+  {
+   "fieldname": "send_hour",
+   "fieldtype": "Int",
+   "label": "Send reminders from hour (0 to 23, Kenya time)",
+   "default": "9"
+  },
+  {
+   "fieldname": "payment_instructions",
+   "fieldtype": "Small Text",
+   "label": "How customers pay",
+   "description": "One line, put in every reminder. Left empty, the M-Pesa Paybill or Till is used."
+  },
+  {
+   "fieldname": "templates_section",
+   "fieldtype": "Section Break",
+   "label": "Approved message templates"
+  },
+  {
+   "fieldname": "template_language",
+   "fieldtype": "Data",
+   "label": "Template language",
+   "default": "en"
+  },
+  {
+   "fieldname": "template_receipt",
+   "fieldtype": "Data",
+   "label": "Receipt template",
+   "default": "murzak_receipt"
+  },
+  {
+   "fieldname": "column_break_tpl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "template_reminder",
+   "fieldtype": "Data",
+   "label": "Reminder template",
+   "default": "murzak_payment_reminder"
+  },
+  {
+   "fieldname": "template_order_update",
+   "fieldtype": "Data",
+   "label": "Order update template",
+   "default": "murzak_order_update"
+  },
+  {
+   "fieldname": "test_section",
+   "fieldtype": "Section Break",
+   "label": "Last test"
+  },
+  {
+   "fieldname": "last_tested_on",
+   "fieldtype": "Datetime",
+   "label": "Tested on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_test",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_test_result",
+   "fieldtype": "Small Text",
+   "label": "Result",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-30 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Murzak POS",
+ "name": "WhatsApp Settings",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
